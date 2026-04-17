@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Мои заказы</title>
+</head>
+<body>
+    <h1>Мои заказы</h1>
+    
+    {% if orders %}
+        <ul>
+        {% for order in orders %}
+            <li>
+                <a href="{% url 'orders:order_detail' order.id %}">
+                    Заказ №{{ order.id }}
+                </a>
+                - {{ order.created_at|date:"d.m.Y" }}
+                - Статус: {{ order.get_status_display }}
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>У вас пока нет заказов.</p>
+    {% endif %}
+    
+    <a href="/">← На главную</a>
+</body>
+</html>
